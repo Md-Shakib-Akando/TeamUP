@@ -130,3 +130,50 @@ java -cp bin Main --dashboard
 - Press **`F2`** anytime to instantly toggle between **Landing Page** and **Student Dashboard**!
 - Press **`M`** to toggle motion / animations on and off.
 - Use **`Ctrl +`** / **`Ctrl -`** / **`Ctrl 0`** to zoom interface in, out, or reset.
+
+
+
+#define BLYNK_TEMPLATE_ID "TMPL6wc82MsR9"
+#define BLYNK_TEMPLATE_NAME "Smart Home"
+#define BLYNK_AUTH_TOKEN "pEpUr42KPqTotVeJE731hj8Qxk1D42k-"
+
+#define BLYNK_PRINT Serial
+#include <WiFi.h>
+#include <BlynkSimpleEsp32.h>
+
+
+char ssid[] = "Sha_KiB";
+char pass[] = "#Shakib75#";
+
+
+#define RELAY_1 13  
+#define RELAY_2 14  
+#define RELAY_3 27  
+#define RELAY_4 26 
+
+
+BLYNK_WRITE(V1) { digitalWrite(RELAY_1, !param.asInt()); }
+BLYNK_WRITE(V2) { digitalWrite(RELAY_2, !param.asInt()); }
+BLYNK_WRITE(V3) { digitalWrite(RELAY_3, !param.asInt()); }
+BLYNK_WRITE(V4) { digitalWrite(RELAY_4, !param.asInt()); }
+
+void setup() {
+  Serial.begin(115200);
+
+  pinMode(RELAY_1, OUTPUT);
+  pinMode(RELAY_2, OUTPUT);
+  pinMode(RELAY_3, OUTPUT);
+  pinMode(RELAY_4, OUTPUT);
+
+  
+  digitalWrite(RELAY_1, HIGH);
+  digitalWrite(RELAY_2, HIGH);
+  digitalWrite(RELAY_3, HIGH);
+  digitalWrite(RELAY_4, HIGH);
+
+  Blynk.begin(BLYNK_AUTH_TOKEN, ssid, pass);
+}
+
+void loop() {
+  Blynk.run();
+}
